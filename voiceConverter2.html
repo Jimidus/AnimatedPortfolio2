@@ -1,0 +1,235 @@
+
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigerian English TTS Converter by Jimidus-Web</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #2e1a21, #00030a);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(46, 26, 33, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            color: #d4c4fb;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        textarea {
+            width: 90%;
+            max-width: 600px;
+            height: 200px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            color: #0e032b;
+            background: rgb(228, 216, 211);
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #5a3d7a;
+            resize: vertical;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        select {
+            padding: 12px;
+            font-size: 16px;
+            color: #0e032b;
+            background: rgb(228, 216, 211);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            cursor: pointer;
+            border: 2px solid #5a3d7a;
+        }
+
+        button {
+            padding: 14px 25px;
+            font-size: 18px;
+            color: #fff;
+            background: linear-gradient(135deg, #5a3d7a, #3d2a4e);
+            border: none;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #6d4b93, #4d3566);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .voice-info {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #a69bb9;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            textarea {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>NIGERIAN ENGLISH TTS CONVERTER BY JIMIDUS-WEB</h2>
+        <textarea placeholder="Enter text here..."></textarea>
+        
+        <div class="controls">
+            <select id="voiceSelect" disabled>
+                <option value="Nigerian English">Nigerian English</option>
+            </select>
+            <button id="speechBtn">Convert to Speech</button>
+            <button id="stopBtn">Stop</button>
+        </div>
+        
+        <div class="voice-info">
+            <p>This converter uses only the Nigerian English voice</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const textarea = document.querySelector("textarea");
+            const voiceSelect = document.getElementById("voiceSelect");
+            const speechBtn = document.getElementById("speechBtn");
+            const stopBtn = document.getElementById("stopBtn");
+            
+            let synth = window.speechSynthesis;
+            let isSpeaking = false;
+
+            // Function to find and use the Nigerian English voice
+            function setupNigerianVoice() {
+                const voices = synth.getVoices();
+                
+                // Try to find a Nigerian English voice
+                let nigerianVoice = voices.find(voice => 
+                    voice.name.includes("Nigeria") || 
+                    voice.lang.includes("en-NG") ||
+                    voice.name.includes("Nigerian")
+                );
+                
+                // If not found, try to find any African English voice
+                if (!nigerianVoice) {
+                    nigerianVoice = voices.find(voice => 
+                        voice.lang.includes("en") && (
+                            voice.name.includes("Africa") ||
+                            voice.name.includes("Nigeria") ||
+                            voice.lang.includes("ZA") || // South Africa
+                            voice.lang.includes("GH") || // Ghana
+                            voice.lang.includes("KE")   // Kenya
+                        )
+                    );
+                }
+                
+                // If still not found, use any English voice
+                if (!nigerianVoice) {
+                    nigerianVoice = voices.find(voice => voice.lang.includes("en"));
+                }
+                
+                return nigerianVoice || voices[0]; // Fallback to first available voice
+            }
+
+            // Convert text to speech with Nigerian voice
+            function speak() {
+                if (synth.speaking) {
+                    synth.cancel();
+                }
+                
+                if (textarea.value !== '') {
+                    const utterance = new SpeechSynthesisUtterance(textarea.value);
+                    
+                    // Set the Nigerian voice
+                    const nigerianVoice = setupNigerianVoice();
+                    if (nigerianVoice) {
+                        utterance.voice = nigerianVoice;
+                        // Adjust voice settings to sound more natural
+                        utterance.rate = 0.9; // Slightly slower
+                        utterance.pitch = 1.0; // Normal pitch
+                    }
+                    
+                    // Speak the text
+                    synth.speak(utterance);
+                    
+                    // Update button state
+                    isSpeaking = true;
+                    speechBtn.textContent = 'Speaking...';
+                    speechBtn.disabled = true;
+                    
+                    // When speech ends
+                    utterance.onend = function() {
+                        isSpeaking = false;
+                        speechBtn.textContent = 'Convert to Speech';
+                        speechBtn.disabled = false;
+                    };
+                } else {
+                    alert('Please enter some text to speak!');
+                }
+            }
+            
+            // Event listeners
+            speechBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                speak();
+            });
+            
+            stopBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                synth.cancel();
+                speechBtn.textContent = 'Convert to Speech';
+                speechBtn.disabled = false;
+            });
+            
+            // Allow pressing Enter in textarea to speak
+            textarea.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    e.preventDefault();
+                    speak();
+                }
+            });
+
+            // Initialize the voice when the system voices are loaded
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = function() {
+                    // This ensures we have voices loaded
+                };
+            }
+        });
+    </script>
+</body>
+</html>

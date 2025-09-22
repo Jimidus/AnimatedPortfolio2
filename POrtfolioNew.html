@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jim Philip David - Portfolio</title>
+    <link rel="icon" href="peacock twin.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #1f242d;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(31, 36, 45, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .home-img .img-box {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .home-img .img-box::before,
+        .home-img .img-box::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: conic-gradient(transparent, transparent, transparent, #7cfa3d);
+            transform: rotate(0deg);
+            animation: rotate-border 15s linear infinite;
+        }
+        
+        .home-img .img-box::after {
+            animation-delay: -10s;
+        }
+        
+        @keyframes rotate-border {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .home-img .img-box .img-item {
+            position: relative;
+            width: 330px;
+            height: 330px;
+            background: #1f242d;
+            border-radius: 50%;
+            border: .1px solid #2d291f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .home-img .img-box .img-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+        
+        .section {
+            min-height: 100vh;
+            padding: 100px 9%;
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-card img {
+            transition: all 0.5s ease;
+        }
+        
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .contact-input {
+            transition: all 0.3s ease;
+        }
+        
+        .contact-input:focus {
+            border-color: #7cfa3d;
+            box-shadow: 0 0 10px rgba(124, 250, 61, 0.5);
+        }
+        
+        .active-section {
+            color: #7cfa3d !important;
+        }
+        
+        .hidden-section {
+            display: none;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1f242d;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #7cfa3d;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 left-0 w-full py-6 px-[9%] flex justify-between items-center z-50 bg-transparent">
+        <a href="#" class="logo text-3xl font-bold text-white">Portfolio.</a>
+        <ul class="flex">
+            <li class="ml-8"><a href="#home" class="nav-link text-xl font-medium text-white hover:text-[#7cfa3d] transition-colors duration-300 active-section">Home</a></li>
+            <li class="ml-8"><a href="#about" class="nav-link text-xl font-medium text-white hover:text-[#7cfa3d] transition-colors duration-300">About</a></li>
+            <li class="ml-8"><a href="#skills" class="nav-link text-xl font-medium text-white hover:text-[#7cfa3d] transition-colors duration-300">Skills</a></li>
+            <li class="ml-8"><a href="#projects" class="nav-link text-xl font-medium text-white hover:text-[#7cfa3d] transition-colors duration-300">Projects</a></li>
+            <li class="ml-8"><a href="#contact" class="nav-link text-xl font-medium text-white hover:text-[#7cfa3d] transition-colors duration-300">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section flex items-center justify-between px-[9%] pt-[100px]">
+        <div class="home-info max-w-[600px]" data-aos="fade-right" data-aos-duration="1000">
+            <h1 class="text-5xl font-bold mb-4">&hearts;JIM PHILIP DAVID&hearts;</h1>
+            <h2 class="text-3xl font-semibold mb-6">
+                I'm a FullStack Developer
+                <span class="inline-block mt-[-10px] text-transparent [-webkit-text-stroke:0.7px_#7cfa3d]">Moreso</span><br>
+                <span class="inline-block mt-[-10px] text-transparent [-webkit-text-stroke:0.7px_#7cfa3d]">Blogger</span>
+                <span class="inline-block mt-[-10px] text-transparent [-webkit-text-stroke:0.7px_#7cfa3d]">Youtuber</span>
+                <span class="inline-block mt-[-10px] text-transparent [-webkit-text-stroke:0.7px_#7cfa3d]">Designer</span>
+                <span class="inline-block mt-[-10px] text-transparent [-webkit-text-stroke:0.7px_#7cfa3d]">Podcaster</span>
+            </h2>
+            <p class="text-base mb-8 max-h-[200px] overflow-y-auto pr-3">
+                Jim Philip David  Full Stack Developer | JavaScript js • AWS 📍 [City, Country] | 📧 philipjim600@yahoo.com | 🌐 jimphilipdavid.dev |  💼 LinkedIn |  🧑‍💻 GitHub
+
+                I'm Jim Philip David, a passionate full stack developer with a keen eye for creating scalable web applications and elegant user experiences. With [XYZ] years of experience, I specialize in building robust backend systems and responsive front-end interfaces. I enjoy solving complex problems and delivering impactful solutions through code.
+            </p>
+            <div class="btn-sci flex items-center">
+                <a href="#contact" class="btn inline-block px-5 py-3 bg-[#7cfa3d] border-2 border-[#7cfa3d] rounded-[40px] shadow-[0_0_10px_#7cfa3d] text-base text-[#1f242d] font-semibold cursor-pointer transition-all duration-300 hover:bg-transparent hover:text-[#7cfa3d] hover:shadow-none">HIRE ME</a>
+                <div class="sci ml-5">
+                    <a href="#" class="inline-flex p-2 border-2 border-[#7cfa3d] rounded-full text-xl text-[#7cfa3d] mx-2 transition-all duration-300 hover:bg-[#7cfa3d] hover:text-[#1f242d] hover:shadow-[0_0_10px_#7cfa3d]"><i class="fab fa-github"></i></a>
+                    <a href="#" class="inline-flex p-2 border-2 border-[#7cfa3d] rounded-full text-xl text-[#7cfa3d] mx-2 transition-all duration-300 hover:bg-[#7cfa3d] hover:text-[#1f242d] hover:shadow-[0_0_10px_#7cfa3d]"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="inline-flex p-2 border-2 border-[#7cfa3d] rounded-full text-xl text-[#7cfa3d] mx-2 transition-all duration-300 hover:bg-[#7cfa3d] hover:text-[#1f242d] hover:shadow-[0_0_10px_#7cfa3d]"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="inline-flex p-2 border-2 border-[#7cfa3d] rounded-full text-xl text-[#7cfa3d] mx-2 transition-all duration-300 hover:bg-[#7cfa3d] hover:text-[#1f242d] hover:shadow-[0_0_10px_#7cfa3d]"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="home-img" data-aos="fade-left" data-aos-duration="1000">
+            <div class="img-box">
+                <div class="img-item">
+                    <img src="JIMIDUS_WEB (2).jpg" alt="Jim Philip David">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section hidden-section bg-[#323946] px-[9%]">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center" data-aos="fade-down">About <span class="text-[#7cfa3d]">Me</span></h2>
+            
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="flex-1" data-aos="fade-right">
+                    <div class="home-img">
+                        <div class="img-box">
+                            <div class="img-item">
+                                <img src="JIMIDUS_WEB (2).jpg" alt="Jim Philip David">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-1" data-aos="fade-left">
+                    <h3 class="text-2xl font-semibold mb-4">Full Stack Developer!</h3>
+                    <p class="text-base mb-6">
+                        I'm Jim Philip David, a passionate full stack developer with expertise in both front-end and back-end technologies. 
+                        I specialize in creating responsive, user-friendly web applications with clean, efficient code.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div>
+                            <p><span class="font-semibold text-[#7cfa3d]">Name:</span> Jim Philip David</p>
+                            <p><span class="font-semibold text-[#7cfa3d]">Degree:</span> Diploma in Computer Science</p>
+                            <p><span class="font-semibold text-[#7cfa3d]">Experience:</span> 2+ Years</p>
+                        </div>
+                        <div>
+                            <p><span class="font-semibold text-[#7cfa3d]">Email:</span> philipjim600@yahoo.com</p>
+                            <p><span class="font-semibold text-[#7cfa3d]">Freelance:</span> Available</p>
+                            <p><span class="font-semibold text-[#7cfa3d]">Location:</span> Worldwide</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="btn inline-block px-5 py-3 bg-[#7cfa3d] border-2 border-[#7cfa3d] rounded-[40px] shadow-[0_0_10px_#7cfa3d] text-base text-[#1f242d] font-semibold cursor-pointer transition-all duration-300 hover:bg-transparent hover:text-[#7cfa3d] hover:shadow-none">My Projects</a>
+                        <a href="#contact" class="btn inline-block px-5 py-3 bg-transparent border-2 border-[#7cfa3d] rounded-[40px] text-base text-[#7cfa3d] font-semibold cursor-pointer transition-all duration-300 hover:bg-[#7cfa3d] hover:text-[#1f242d] hover:shadow-[0_0_10px_#7cfa3d]">Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section hidden-section px-[9%]">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center" data-aos="fade-down">My <span class="text-[#7cfa3d]">Skills</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Frontend Skills -->
+                <div class="skill-card bg-[#323946] p-8 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-laptop-code text-3xl text-[#7cfa3d] mr-4"></i>
+                        <h3 class="text-xl font-semibold">Frontend Development</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>HTML/CSS</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>JavaScript</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>React</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>TailwindCSS</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Backend Skills -->
+                <div class="skill-card bg-[#323946] p-8 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-server text-3xl text-[#7cfa3d] mr-4"></i>
+                        <h3 class="text-xl font-semibold">Backend Development</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Node.js</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Express</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>MongoDB</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>MySQL</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other Skills -->
+                <div class="skill-card bg-[#323946] p-8 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-tools text-3xl text-[#7cfa3d] mr-4"></i>
+                        <h3 class="text-xl font-semibold">Other Skills</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Git/GitHub</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>AWS</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Docker</span>
+                                <span>65%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>CI/CD</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-[#7cfa3d] h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="section hidden-section bg-[#323946] px-[9%]">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center" data-aos="fade-down">My <span class="text-[#7cfa3d]">Projects</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-[#1f242d] rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/technology/640x360/1" alt="TaskHive" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">TaskHive</h3>
+                        <p class="text-gray-400 mb-4">A collaborative task management app for remote teams with real-time updates and notifications.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">MongoDB</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <a href="#" class="text-[#7cfa3d] hover:underline">View Demo</a>
+                            <a href="#" class="text-[#7cfa3d] hover:underline">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card bg-[#1f242d] rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/technology/640x360/2" alt="DevConnect" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">DevConnect</h3>
+                        <p class="text-gray-400 mb-4">A professional networking platform tailored for developers with project showcases and blogs.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">Next.js</span>
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">Firebase</span>
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">Tailwind</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <a href="#" class="text-[#7cfa3d] hover:underline">View Demo</a>
+                            <a href="#" class="text-[#7cfa3d] hover:underline">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card bg-[#1f242d] rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/technology/640x360/3" alt="E-Shop API" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">E-Shop API</h3>
+                        <p class="text-gray-400 mb-4">A RESTful API backend for a scalable e-commerce site, supporting authentication and payments.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">Express</span>
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">MongoDB</span>
+                            <span class="px-3 py-1 bg-[#323946] rounded-full text-sm">PayStack</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <a href="#" class="text-[#7cfa3d] hover:underline">View Demo</a>
+                            <a href="#" class="text-[#7cfa3d] hover:underline">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="#" class="btn inline-block px-6 py-3 bg-[#7cfa3d] border-2 border-[#7cfa3d] rounded-[40px] shadow-[0_0_10px_#7cfa3d] text-base text-[#1f242d] font-semibold cursor-pointer transition-all duration-300 hover:bg-transparent hover:text-[#7cfa3d] hover:shadow-none">View All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section hidden-section px-[9%]">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center" data-aos="fade-down">Contact <span class="text-[#7cfa3d]">Me</span></h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-semibold mb-6">Get in Touch</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope text-2xl text-[#7cfa3d] mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="text-lg font-medium">Email</h4>
+                                <p class="text-gray-400">philipjim600@yahoo.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-phone-alt text-2xl text-[#7cfa3d] mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="text-lg font-medium">Phone</h4>
+                                <p class="text-gray-400">+234 123 456 7890</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-2xl text-[#7cfa3d] mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="text-lg font-medium">Location</h4>
+                                <p class="text-gray-400">Worldwide</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-lg font-medium mb-4">Connect with me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="inline-flex p-3 border-2 border-[#7cfa3d] rounded-full text-xl text-[#7cfa3d] transition-all duration-300 hover:bg-[#7cfa3d] hover:text-[#1f242d] hover:shadow-[0_0_10px_#7cfa3d]"><i class="fab fa-github"></i></a>
+                            <a href="#" class="inline-flex p-3 border-2 border-[#7cfa3d] rounded-full text-xl text-[#7cfa3d] transition-all duration-300 hover:bg-[#7cfa3d] hover:text-[#1f242d] hover:shadow-[0_0_10px_#7cfa3d]"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="inline-flex p-3 border-2 border-[#7cfa3d] rounded-full text-xl text-[#7cfa3d] transition-all duration-300 hover:bg-[#7cfa3d] hover:text-[#1f242d] hover:shadow-[0_0_10px_#7cfa3d]"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="inline-flex p-3 border-2 border-[#7cfa3d] rounded-full text-xl text-[#7cfa3d] transition-all duration-300 hover:bg-[#7cfa3d] hover:text-[#1f242d] hover:shadow-[0_0_10px_#7cfa3d]"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl font-semibold mb-6">Send me a message</h3>
+                    
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <input type="text" placeholder="Your Name" class="contact-input w-full px-4 py-3 bg-[#323946] rounded-lg border border-transparent focus:outline-none focus:border-[#7cfa3d] focus:shadow-[0_0_10px_rgba(124,250,61,0.5)] transition-all duration-300">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Your Email" class="contact-input w-full px-4 py-3 bg-[#323946] rounded-lg border border-transparent focus:outline-none focus:border-[#7cfa3d] focus:shadow-[0_0_10px_rgba(124,250,61,0.5)] transition-all duration-300">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <input type="text" placeholder="Subject" class="contact-input w-full px-4 py-3 bg-[#323946] rounded-lg border border-transparent focus:outline-none focus:border-[#7cfa3d] focus:shadow-[0_0_10px_rgba(124,250,61,0.5)] transition-all duration-300">
+                        </div>
+                        
+                        <div>
+                            <textarea placeholder="Your Message" rows="5" class="contact-input w-full px-4 py-3 bg-[#323946] rounded-lg border border-transparent focus:outline-none focus:border-[#7cfa3d] focus:shadow-[0_0_10px_rgba(124,250,61,0.5)] transition-all duration-300"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn inline-block px-6 py-3 bg-[#7cfa3d] border-2 border-[#7cfa3d] rounded-[40px] shadow-[0_0_10px_#7cfa3d] text-base text-[#1f242d] font-semibold cursor-pointer transition-all duration-300 hover:bg-transparent hover:text-[#7cfa3d] hover:shadow-none">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#323946] py-8 text-center">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="text-gray-400">&copy; 2024 Jim Philip David. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="fixed bottom-8 right-8 w-12 h-12 bg-[#7cfa3d] rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:shadow-[0_0_20px_#7cfa3d] z-40" id="back-to-top">
+        <i class="fas fa-arrow-up text-xl text-[#1f242d]"></i>
+    </a>
+
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Initialize Feather Icons
+        feather.replace();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('opacity-100');
+                backToTopButton.classList.remove('opacity-0');
+            } else {
+                backToTopButton.classList.add('opacity-0');
+                backToTopButton.classList.remove('opacity-100');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active-section');
+                });
+                this.classList.add('active-section');
+                
+                // Hide all sections first
+                document.querySelectorAll('section').forEach(section => {
+                    if (section.id !== 'home') {
+                        section.classList.add('hidden-section');
+                    }
+                });
+                
+                // Show the target section
+                const targetId = this.getAttribute('href').substring(1);
+                if (targetId !== 'home') {
+                    document.getElementById(targetId).classList.remove('hidden-section');
+                }
+                
+                // Scroll to the section
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Show home section by default
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('home').classList.remove('hidden-section');
+        });
+    </script>
+
+
+</body>
+</html>
+
+ <marquee behavior="Left" direction="Right"> <h1>&#128293 Take good note , that in God we trust </h1> </marquee>
+
